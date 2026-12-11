@@ -143,7 +143,32 @@ Texture / style: (재질, 렌더링 스타일)
 Never change: (절대 바뀌면 안 되는 것 목록)
 ```
 
-> `character.local.md`는 개인 캐릭터 정보라서 이 저장소에 올리지 않아요. (`.gitignore`에 추가 권장)
+> `character.local.md`는 개인 캐릭터 정보라서 `.gitignore`에 넣어 두었어요. 이 저장소에 올라가지 않아요. 틀은 [`character.local.example.md`](character.local.example.md)에 있어요.
+
+---
+
+## 폴더 구성
+
+```
+.claude/agents/shorts-camera-director.md   ← 에이전트 본체 (지시문)
+character.local.example.md                 ← 캐릭터 고정 문구 틀
+research/                                  ← 에이전트를 만들 때 조사한 자료 (출처 포함)
+  01-agent-format.md                       Claude Code 에이전트 파일 형식
+  02-shot-angle-movement.md                화면 크기 · 앵글 · 카메라 움직임
+  03-continuity-transitions.md             180도 규칙 · 시선 · 전환
+  04-ai-video-prompting.md                 AI 영상 프롬프트에 카메라 적는 법
+  05-dialogue-lipsync.md                   대사 컷 · 입모양 맞추기
+```
+
+## 사용법
+
+1. 이 저장소를 내려받고, Claude Code를 이 폴더에서 열어요.
+2. `character.local.example.md`를 복사해서 `character.local.md`를 만들고 내 캐릭터 정보를 채워요.
+3. Claude에게 이렇게 말해요.
+   > shorts-camera-director 에이전트로 이 대본 컷 연출 정해줘 (대본 붙여넣기)
+4. 컷 표, 컷별 프롬프트, 점검 결과가 나와요. 저장을 원하면 `output/` 폴더에 저장돼요. 이 폴더도 저장소에는 올라가지 않아요.
+
+다른 폴더에서도 쓰고 싶으면 에이전트 파일을 `~/.claude/agents/`에 복사해요.
 
 ---
 
