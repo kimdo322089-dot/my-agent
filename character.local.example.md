@@ -8,7 +8,7 @@
 ```
 [CHARACTER LOCK]
 Character A — <name>: <species/body type>, <head-to-body ratio>, <fur/skin color and pattern positions>, <eye color and shape>.
-Outfit (never changes): <item, color, logo and its position>.
+Outfit (always the same): <item, color, logo and its position>.
 Character B — <name>: ...
 Style: <3D render style, material/texture, lighting look>.
 Always: same face, same colors, same outfit, same proportions in every shot.

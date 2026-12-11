@@ -58,8 +58,12 @@ AI 영상은 컷 하나하나는 예뻐도 이어 붙이면 어색해지기 쉬�
 [SHOT] medium shot, eye-level, vertical 9:16 framing, character centered
 [CAMERA] locked-off static camera
 [ACTION] eyes look down at the open wallet, brows lift then sink, small sigh in shoulders
-[CONSISTENCY] same outfit, same colors, same proportions as reference; no extra characters
+[SCENE] small studio apartment, evening, warm lamp mood
+[CONSISTENCY] same design, colors, outfit and proportions as the reference image; only A in frame; chin and jaw fully visible; start frame with lips together
+[AUDIO] use the provided voice file; mouth follows the audio
 ```
+
+빼고 싶은 것은 "no"로 쓰지 않고 원하는 상태를 적어요(예: `no extra characters` 대신 `only A in frame`). Google Veo 프롬프트 가이드가 권하는 방식이에요.
 
 ---
 
@@ -91,7 +95,7 @@ AI 영상은 컷 하나하나는 예뻐도 이어 붙이면 어색해지기 쉬�
 
 - 기본은 **고정**이에요. 움직임은 의미가 있을 때만 넣어요.
 - 천천히 줌인: 감정이 쌓일 때 / 빠른 줌인: 충격, 깨달음 / 팬: 다른 대상을 보여줄 때 / 흔들림: 놀람
-- 한 컷에는 **움직임을 하나만** 넣어요. 줌인과 팬을 섞으면 AI 영상이 쉽게 망가져요.
+- 한 컷에는 **움직임을 하나만** 넣어요. 공식 규칙은 아니지만, 줌인과 팬을 섞으면 AI 영상이 흔들리거나 캐릭터가 뭉개지는 경우가 많았어요(경험에서 나온 권장).
 
 ### 4. 전환
 
@@ -104,6 +108,7 @@ AI 영상은 컷 하나하나는 예뻐도 이어 붙이면 어색해지기 쉬�
 - **180도 규칙**: 두 캐릭터가 나오면 처음 정한 좌우 위치를 끝까지 지켜요. A가 왼쪽이면 계속 왼쪽이에요.
 - **시선 방향**: A가 오른쪽을 보고 말하면, 다음 컷의 B는 왼쪽을 보고 들어요.
 - **소품·옷 상태**: 앞 컷에서 든 물건은 다음 컷에서도 같은 손에 들려 있어야 해요.
+- **옷은 바꾸지 않아요.** 대본에 없는데 잠옷, 출근복처럼 옷을 바꾸면 캐릭터 고정 문구와 어긋나서 AI가 캐릭터를 다르게 그리기 쉬워요.
 
 ### 6. 대사 컷 (입모양 맞추기)
 
@@ -111,6 +116,7 @@ AI 영상은 컷 하나하나는 예뻐도 이어 붙이면 어색해지기 쉬�
 
 - 카메라를 **고정**해요.
 - **정면이나 살짝 비스듬하게** 잡고, 크기는 **상반신이나 얼굴**로 해요.
+- 위아래 앵글은 **눈높이나 '살짝' 위·아래까지만** 써요. 강하게 내려다보면 턱이 가려지고, 강하게 올려다보면 입이 찌그러져 보이기 쉬워요(경험에서 나온 권장).
 - **턱과 입이 보이게** 해요. 목도리, 후드, 손, 소품이 턱을 가리면 안 돼요.
 - 시작 이미지는 **입을 다문 상태**로 만들어요.
 - **한 컷에 말하는 캐릭터는 한 명**이에요.
@@ -123,6 +129,7 @@ AI 영상은 컷 하나하나는 예뻐도 이어 붙이면 어색해지기 쉬�
 
 - 대사 없는 컷: 1~3초
 - 대사 컷: 목소리 길이 + 앞뒤 여유 0.2~0.4초
+- 표의 길이는 편집에서 쓰는 길이예요. 영상 모델은 보통 최소 생성 길이가 있어서, 2초보다 짧은 대사 없는 컷은 길게 만든 뒤 편집에서 잘라 써요. 대사 컷은 목소리와 함께 만들어서 자르기 어려우니, 앞뒤 여유를 늘려 모델 최소 길이를 넘기게 해요.
 - 3~4컷마다 한 번은 짧고 센 컷(초근접, 빠른 줌인)을 넣어 리듬을 만들어요.
 
 ---
@@ -135,12 +142,11 @@ AI 영상은 컷마다 캐릭터의 털색, 옷, 비율이 조금씩 바뀌어�
 
 ```
 [CHARACTER LOCK]
-Name: (이름)
-Species / body: (종, 몸 비율, 머리:몸 비율)
-Colors: (털·피부·눈 색, 무늬 위치)
-Outfit: (옷 종류, 색, 로고 위치 — 컷마다 절대 안 바뀌는 것)
-Texture / style: (재질, 렌더링 스타일)
-Never change: (절대 바뀌면 안 되는 것 목록)
+Character A — <name>: <species/body type>, <head-to-body ratio>, <fur/skin color and pattern positions>, <eye color and shape>.
+Outfit (always the same): <item, color, logo and its position>.
+Character B — <name>: ...
+Style: <3D render style, material/texture, lighting look>.
+Always: same face, same colors, same outfit, same proportions in every shot.
 ```
 
 > `character.local.md`는 개인 캐릭터 정보라서 `.gitignore`에 넣어 두었어요. 이 저장소에 올라가지 않아요. 틀은 [`character.local.example.md`](character.local.example.md)에 있어요.
