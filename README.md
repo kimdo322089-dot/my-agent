@@ -158,6 +158,7 @@ Always: same face, same colors, same outfit, same proportions in every shot.
 ```
 .claude/agents/shorts-camera-director.md   ← 에이전트 본체 (지시문)
 character.local.example.md                 ← 캐릭터 고정 문구 틀
+CLAUDE.md                                  ← 이 저장소에서 작업할 때 지킬 규칙
 research/                                  ← 에이전트를 만들 때 조사한 자료 (출처 포함)
   01-agent-format.md                       Claude Code 에이전트 파일 형식
   02-shot-angle-movement.md                화면 크기 · 앵글 · 카메라 움직임
